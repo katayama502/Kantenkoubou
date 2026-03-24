@@ -1,0 +1,555 @@
+@charset "UTF-8";
+
+/* =========================================================================
+   Variables & Resets
+   ========================================================================= */
+:root {
+    --color-text: #111111;
+    --color-text-light: #666666;
+    --color-bg: #fdfdfd;
+    --color-white: #ffffff;
+    --color-black: #000000;
+    --font-serif: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+    --font-sans: "Jost", sans-serif;
+    --transition-easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --animation-duration: 1.2s;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-serif);
+    font-size: 15px;
+    line-height: 2.2;
+    letter-spacing: 0.1em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+a:hover {
+    opacity: 0.6;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: bottom;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* =========================================================================
+   Preloader
+   ========================================================================= */
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-black);
+    color: var(--color-white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 1s var(--transition-easing), visibility 1s;
+}
+
+.preloader-text {
+    font-family: var(--font-sans);
+    letter-spacing: 0.3em;
+    font-size: 14px;
+    font-weight: 300;
+    animation: flash 1.5s infinite alternate;
+}
+
+@keyframes flash {
+    0% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+.preloader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* =========================================================================
+   Header Navigation
+   ========================================================================= */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 30px 40px;
+    transition: background-color 0.4s ease, padding 0.4s ease;
+}
+
+.header.is-scrolled {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 20px 40px;
+    box-shadow: 0 1px 10px rgba(0,0,0,0.05);
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: var(--color-white);
+    transition: color 0.4s;
+}
+
+.header.is-scrolled .logo a {
+    color: var(--color-black);
+}
+
+.global-nav {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(255,255,255,0.98);
+    z-index: 99;
+}
+
+.global-nav.is-open {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.global-nav ul {
+    text-align: center;
+}
+
+.global-nav li {
+    margin-bottom: 40px;
+}
+
+.global-nav a {
+    font-size: 20px;
+    color: var(--color-black);
+    display: block;
+}
+
+.global-nav .en {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    margin-top: 5px;
+    color: var(--color-text-light);
+}
+
+.menu-trigger {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 30px;
+    height: 20px;
+    position: relative;
+    z-index: 101;
+}
+
+.menu-trigger span {
+    display: block;
+    position: absolute;
+    height: 1px;
+    width: 100%;
+    background-color: var(--color-white);
+    transition: all 0.3s ease;
+}
+
+.header.is-scrolled .menu-trigger span {
+    background-color: var(--color-black);
+}
+
+.menu-trigger span:nth-child(1) { top: 0; }
+.menu-trigger span:nth-child(2) { top: 50%; transform: translateY(-50%); }
+.menu-trigger span:nth-child(3) { bottom: 0; }
+
+.menu-trigger.is-active span {
+    background-color: var(--color-black);
+}
+.menu-trigger.is-active span:nth-child(1) { top: 50%; transform: rotate(45deg); }
+.menu-trigger.is-active span:nth-child(2) { opacity: 0; }
+.menu-trigger.is-active span:nth-child(3) { top: 50%; transform: rotate(-45deg); }
+
+/* =========================================================================
+   Hero Section
+   ========================================================================= */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+    overflow: hidden;
+    background-color: var(--color-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../images/hero.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.7;
+    animation: zoomInBg 20s linear infinite alternate;
+}
+
+@keyframes zoomInBg {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    color: var(--color-white);
+}
+
+.hero-text-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-size: 32px;
+    line-height: 2.5;
+    letter-spacing: 0.4em;
+    font-weight: 400;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    height: 60vh;
+}
+
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.5s var(--transition-easing), transform 1.5s var(--transition-easing);
+    transition-delay: 1.2s;
+}
+
+.fade-in-up.is-ready {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.scroll-down {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-sans);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--color-white);
+    z-index: 10;
+}
+
+.scroll-down::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    width: 1px;
+    height: 60px;
+    background-color: var(--color-white);
+    animation: scrollLine 2s infinite cubic-bezier(0.77, 0, 0.175, 1);
+    transform-origin: top;
+}
+
+@keyframes scrollLine {
+    0% { transform: scaleY(0); }
+    50% { transform: scaleY(1); }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* =========================================================================
+   Sections General
+   ========================================================================= */
+.section {
+    padding: 140px 0;
+}
+
+.section-title {
+    font-size: 28px;
+    letter-spacing: 0.2em;
+    margin-bottom: 5px;
+}
+
+.section-en {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--color-text-light);
+    margin-bottom: 60px;
+}
+
+.btn {
+    display: inline-block;
+    border: 1px solid var(--color-black);
+    padding: 15px 40px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    transition: all 0.4s ease;
+    background: transparent;
+}
+
+.btn:hover {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    opacity: 1;
+}
+
+.view-detail {
+    text-align: center;
+    margin-top: 80px;
+}
+
+.mt-top {
+    margin-top: 40px;
+}
+
+/* =========================================================================
+   JS Fade Animation Base
+   ========================================================================= */
+.js-fade {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity var(--animation-duration) var(--transition-easing), 
+                transform var(--animation-duration) var(--transition-easing);
+}
+
+.js-fade.is-active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================================================
+   Concept Section
+   ========================================================================= */
+.concept-section {
+    background-color: var(--color-white);
+}
+
+.vertical-layout {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 80px;
+    /* vertical writing mode for sophisticated elegant look */
+    writing-mode: vertical-rl;
+    margin: 0 auto;
+    height: 500px; /* fixed height for vertical flow */
+}
+
+.section-title-vert {
+    font-size: 28px;
+    letter-spacing: 0.3em;
+    margin-right: 20px;
+}
+
+.vertical-text p {
+    margin-left: 40px; /* actually functions as spacing between columns in vertical-rl */
+    text-align: justify;
+}
+
+/* =========================================================================
+   Visual Break
+   ========================================================================= */
+.visual-break {
+    width: 100%;
+    padding: 0;
+}
+
+.visual-break-img {
+    width: 100%;
+    height: 60vh;
+    background-image: url('../images/cafe.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* parallax effect */
+}
+
+/* =========================================================================
+   Brand / Products Section
+   ========================================================================= */
+.brand-section {
+    text-align: center;
+}
+
+.brand-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px;
+    margin-top: 40px;
+}
+
+.brand-item .img-wrap {
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.brand-item img {
+    transition: transform 0.6s ease;
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+}
+
+.brand-item:hover img {
+    transform: scale(1.05);
+}
+
+.brand-name {
+    font-size: 18px;
+    margin-bottom: 15px;
+    letter-spacing: 0.1em;
+}
+
+.brand-desc {
+    color: var(--color-text-light);
+    font-size: 13px;
+}
+
+/* =========================================================================
+   Info Section
+   ========================================================================= */
+.info-section {
+    background-color: var(--color-white);
+}
+
+.info-split {
+    display: flex;
+    justify-content: space-between;
+    gap: 80px;
+}
+
+.info-block {
+    flex: 1;
+}
+
+.info-content p {
+    margin-bottom: 20px;
+}
+
+.news-list li {
+    border-bottom: 1px solid #eaeaea;
+}
+
+.news-list a {
+    display: flex;
+    padding: 20px 0;
+    transition: background-color 0.3s;
+}
+
+.news-list a:hover {
+    background-color: #f9f9f9;
+    opacity: 1;
+}
+
+.news-list time {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    min-width: 120px;
+    color: var(--color-text-light);
+}
+
+.news-title {
+    flex-grow: 1;
+}
+
+/* =========================================================================
+   Footer
+   ========================================================================= */
+.footer {
+    background-color: var(--color-white);
+    padding: 60px 0 80px;
+    text-align: center;
+    border-top: 1px solid #f0f0f0;
+}
+
+.footer-logo {
+    font-size: 18px;
+    letter-spacing: 0.2em;
+    margin-bottom: 30px;
+}
+
+.footer-copy {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--color-text-light);
+    letter-spacing: 0.1em;
+}
+
+/* =========================================================================
+   Responsive
+   ========================================================================= */
+@media screen and (max-width: 768px) {
+    .section {
+        padding: 80px 0;
+    }
+    .hero-text-vertical {
+        font-size: 24px;
+        height: 50vh;
+    }
+    .vertical-layout {
+        height: 400px;
+        gap: 40px;
+    }
+    .vertical-text p {
+        margin-left: 20px;
+    }
+    .brand-grid {
+        grid-template-columns: 1fr;
+    }
+    .info-split {
+        flex-direction: column;
+    }
+    .news-list a {
+        flex-direction: column;
+    }
+    .news-list time {
+        margin-bottom: 10px;
+    }
+    .visual-break-img {
+        background-attachment: scroll;
+        height: 40vh;
+    }
+}
